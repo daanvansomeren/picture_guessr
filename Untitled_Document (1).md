@@ -20,5 +20,5 @@ Het spel is een soort samenvoeging en hybrid van bestaande spellen, maar daarmee
 - Je kiest een foto om te delen, waardoor niet alleen het raden van de foto een spelelement heeft, maar ook het maken en kiezen van de juiste foto.
 
 
-![pic1](C:\Users\TestLocal\Downloads\1000052083.jpg))
+
 
