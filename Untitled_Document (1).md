@@ -60,6 +60,9 @@ Shows a picture and lets you choose who took that picture
 A random person should be picked as the person to submit an assignment for that week
 
 # Optional Features
+## Ranking of everyone in that group
+Shows ranking based on a points system
+
 ## Home screen
 Shows all groups you are a part of, lets you choose one
 
@@ -69,22 +72,35 @@ Shows history of all assignnments of that group.
 ## History specific assignment
 Shows all pictures of a specific assignment
 
-## Ranking of everyone in that group
-Shows ranking based on a points system
+## Voting system
+A voting system for the best picture of the week for extra points; an incentive to sent good pictures too, not just vague ones.
 
-## Settings 
-For settings for notifications mainly
+## Game modes
+Possibly different game modes and options (like location guessr, where you also get the option to guess where the picture was taken for extra points)
 
 ## Profile 
 For changing profile picture and changing profile name
 
-## Game modes
-Possibly different game modes and options
-
-## Voting system
-A voting system for the best picture of the week for extra points; an incentive to sent good pictures too, not just vague ones.
-
 ## Image quality
 Make the image quality all the same (so make the sharper images as bad as the worst). Otherwise you could tell who took it based on the camera quality. For all the other features (like history), original quality is preserved.
+
+## Settings 
+For settings for notifications mainly
+
+# Requirements
+Waarschijnlijk zal ik netlify nodig hebben voor het hosten van de server, alhoewel ik wil kijken of ik het kan hosten via een eigen server.
+
+Zelfde geldt voor supabase voor de database van met name inloggevens en foto's.
+
+Bootstrap voor css
+
+Vite voor Progressive Web app
+
+Voor alle niet-essentiele onderdelen zullen vast nog meer externe libraries komen kijken.
+
+# Moeilijkheden
+Ik wil heel graag dat dit een daadwerkelijke app wordt via een PWA, ik verwacht hierbij wel mogelijke moeilijkheden. Evt kan dit gewoon een normale site worden.
+
+Ik verwacht veel moeilijkheden met Apple implementaties. Apple is gewoon zeer vervelend. Evt kan de app alleen maar gerund kunnen worden op android al zou ik dit wel erg jammer vinden.   
 
 
