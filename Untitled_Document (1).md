@@ -21,4 +21,70 @@ Het spel is een soort samenvoeging en hybrid van bestaande spellen, maar daarmee
 
 
 ![pic1](/pictures_mock_drawings/1000052083.jpg)
+![pic1](/pictures_mock_drawings/1000052084.jpg)
+![pic1](/pictures_mock_drawings/1000052085.jpg)
+![pic1](/pictures_mock_drawings/1000052086.jpg)
+![pic1](/pictures_mock_drawings/1000052087.jpg)
+![pic1](/pictures_mock_drawings/1000052088.jpg)
+![pic1](/pictures_mock_drawings/1000052089.jpg)
+![pic1](/pictures_mock_drawings/1000052090.jpg)
+![pic1](/pictures_mock_drawings/1000052091.jpg)
+![pic1](/pictures_mock_drawings/1000052092.jpg)
+![pic1](/pictures_mock_drawings/1000052093.jpg)
+![pic1](/pictures_mock_drawings/1000052094.jpg)
+
+# Essential Features
+
+## Login screen
+Makes you login with username + password
+
+## Registration screen
+Makes you register with username + password
+
+## Create new group screen
+Create a new game for a group that also gives a groupcode
+
+## Join group
+Using groupcode
+
+## Home screen of group
+Shows assignment, group code and group name
+
+## Submit picture screen
+Shows assignment and also lets you either take or choose a picture (at least one of these is essential)
+
+## Choose picturetaker
+Shows a picture and lets you choose who took that picture
+
+## Submit assignment
+A random person should be picked as the person to submit an assignment for that week
+
+# Optional Features
+## Home screen
+Shows all groups you are a part of, lets you choose one
+
+## History
+Shows history of all assignnments of that group.
+
+## History specific assignment
+Shows all pictures of a specific assignment
+
+## Ranking of everyone in that group
+Shows ranking based on a points system
+
+## Settings 
+For settings for notifications mainly
+
+## Profile 
+For changing profile picture and changing profile name
+
+## Game modes
+Possibly different game modes and options
+
+## Voting system
+A voting system for the best picture of the week for extra points; an incentive to sent good pictures too, not just vague ones.
+
+## Image quality
+Make the image quality all the same (so make the sharper images as bad as the worst). Otherwise you could tell who took it based on the camera quality. For all the other features (like history), original quality is preserved.
+
 
