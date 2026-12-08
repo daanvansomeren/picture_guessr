@@ -1,10 +1,19 @@
+import { Suspense } from "react";
 import { login } from "./actions";
 
-export default async function LoginPage({
-  searchParams,
-}: {
+type LoginPageProps = {
   searchParams: Promise<{ error?: string }>;
-}) {
+};
+
+export default function LoginPage({ searchParams }: LoginPageProps) {
+  return (
+    <Suspense fallback={<p>Loading login…</p>}>
+      <LoginContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function LoginContent({ searchParams }: LoginPageProps) {
   const { error } = await searchParams;
 
   return (
