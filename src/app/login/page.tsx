@@ -44,6 +44,11 @@ async function LoginContent({ searchParams }: LoginPageProps) {
           Log in
         </button>
       </form>
+
+      <p className="text-sm">
+        Don’t have an account? <a href="/register">Register</a>
+      </p>
+      
     </main>
   );
 }
