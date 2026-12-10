@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
@@ -26,6 +27,8 @@ export default function RoomPage({ params }: RoomPageProps) {
 }
 
 async function RoomContent({ params }: RoomPageProps) {
+  await connection();
+
   const { code: rawCode } = await params;
   const code = rawCode.toUpperCase();
   const supabase = await createClient();
