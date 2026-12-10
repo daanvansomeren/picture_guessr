@@ -58,3 +58,38 @@ export async function joinRoom(
 
   redirect(`/rooms/${code}`);
 }
+
+export async function startRoom(
+  _previousState: RoomActionState,
+  formData: FormData
+): Promise<RoomActionState> {
+  const code = String(formData.get("code") ?? "").trim().toUpperCase();
+
+  if (!/^[0-9A-F]{6}$/.test(code)) {
+    return { error: "Invalid room code." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("start_room", { p_code: code });
+
+  if (error) {
+    const message = error.message.toLowerCase();
+
+    console.error("Starting room failed:", {
+      message: error.message,
+      code: error.code,
+    });
+
+    if (message.includes("only the host")) {
+      return { error: "Only the host can start the game." };
+    }
+
+    if (message.includes("already started")) {
+      return { error: "This game has already started." };
+    }
+
+    return { error: "Could not start the game. Please try again." };
+  }
+
+  redirect(`/rooms/${code}`);
+}
