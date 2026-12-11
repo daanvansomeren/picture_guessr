@@ -7,6 +7,7 @@ import JoinRoomForm from "../join-room-form";
 import RoomLobbyTools from "../room-lobby-tools";
 import StartGameForm from "../start-game-form";
 import GuessingPhase from "../guessing-phase";
+import PhotoRating from "../photo-rating";
 
 type RoomPageProps = {
   params: Promise<{ code: string }>;
@@ -177,6 +178,8 @@ async function RoomContent({ params }: RoomPageProps) {
           roomStatus={room.status}
           assignmentPrompt={assignment?.prompt ?? null}
         />
+
+        <PhotoRating roomCode={room.code} />
 
         {assignment?.prompt && room.status !== "playing" && (
           <p className="text-sm text-gray-600">
