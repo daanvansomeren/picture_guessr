@@ -6,6 +6,7 @@ import AssignmentForm from "../assignment-form";
 import JoinRoomForm from "../join-room-form";
 import RoomLobbyTools from "../room-lobby-tools";
 import StartGameForm from "../start-game-form";
+import PhotoSubmission from "../photo-submission";
 
 type RoomPageProps = {
   params: Promise<{ code: string }>;
@@ -114,6 +115,13 @@ async function RoomContent({ params }: RoomPageProps) {
 
       <RoomLobbyTools code={room.code} />
 
+      <Link
+        href={`/rooms/${room.code}/rankings`}
+        className="self-start rounded border px-4 py-2 font-medium"
+      >
+        View rankings
+      </Link>
+
       {room.status === "waiting" && room.is_host && (
         <StartGameForm roomCode={room.code} playerCount={room.players.length} />
       )}
@@ -161,6 +169,19 @@ async function RoomContent({ params }: RoomPageProps) {
               <p className="text-gray-600">Waiting for the selected player to provide the prompt.</p>
             ) : null}
           </>
+        )}
+        {assignment?.prompt && room.status === "playing" && (
+          <PhotoSubmission
+            roomId={room.id}
+            roomCode={room.code}
+            weekNumber={assignment.week_number}
+          />
+        )}
+
+        {assignment?.prompt && room.status !== "playing" && (
+          <p className="text-sm text-gray-600">
+            Start the game before submitting a photo.
+          </p>
         )}
       </section>
 
