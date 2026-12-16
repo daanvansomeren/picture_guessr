@@ -158,13 +158,13 @@ export default function PhotoSubmission({
 
     try {
       const supabase = createBrowserSupabaseClient();
-      const { data: authData, error: authError } = await supabase.auth.getUser();
+      const { data: authData, error: authError } = await supabase.auth.getUser(); const debugPath = `${roomId}/${authData.user?.id ?? "missing-user"}/${weekNumber}/photo`; const { data: policyAllows, error: policyError } = await supabase.rpc( "can_upload_room_photo_object_path", { p_name: debugPath } ); console.info("photo upload policy check", { hasUser: Boolean(authData.user), authError: authError?.message ?? null, policyAllows, policyError: policyError?.message ?? null, });
       if (authError || !authData.user) {
         throw new Error("Please sign in before submitting a photo.");
       }
 
       const objectPath = `${roomId}/${authData.user.id}/${weekNumber}/photo`;
-
+      
       const { error: uploadError } = await supabase.storage
         .from(BUCKET)
         .upload(objectPath, selectedFile, {
