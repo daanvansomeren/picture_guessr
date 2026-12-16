@@ -207,7 +207,7 @@ export default function PhotoSubmission({
     <section className="flex flex-col gap-3 rounded border p-4">
       <h3 className="text-lg font-semibold">Your photo submission</h3>
       <p className="text-sm text-gray-600">
-        Only you can see your photo until a reveal feature is added. You can replace it during this week.
+        Your theme is private. Other players see your photo without your identity during voting; results appear when the cycle ends.
       </p>
 
       {isLoading ? (
