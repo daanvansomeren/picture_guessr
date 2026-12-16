@@ -18,7 +18,10 @@ type GameState = {
 };
 
 type PlayerOption = { user_id: string; username: string };
-type Photo = { submission_id: string };
+type Photo = {
+  submission_id: string;
+  username: string | null;
+};
 type RatingState = {
   phase: "not_open" | "locked" | "rating";
   eligible?: boolean;
@@ -291,12 +294,16 @@ export default function ImposterCycle({ roomId, roomCode, roomStatus }: Props) {
           {photos.length > 0 && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {photos.map((photo) => (
-                <img
-                  key={photo.submission_id}
-                  src={`/api/rooms/${roomCode}/photos/${photo.submission_id}`}
-                  alt="Anonymous cycle photo"
-                  className="max-h-80 w-full rounded border object-contain"
-                />
+                <figure key={photo.submission_id} className="rounded border p-2">
+                  <figcaption className="mb-2 text-center font-semibold">
+                    {photo.username ?? "Unknown player"}
+                  </figcaption>
+                  <img
+                    src={`/api/rooms/${roomCode}/photos/${photo.submission_id}`}
+                    alt={`Photo by ${photo.username ?? "unknown player"}`}
+                    className="max-h-80 w-full rounded object-contain"
+                  />
+                </figure>
               ))}
             </div>
           )}
@@ -310,11 +317,19 @@ export default function ImposterCycle({ roomId, roomCode, roomStatus }: Props) {
           {rating.eligible && rating.completed && (
             <>
               {rating.final_photo_submission_id && (
-                <img
-                  src={`/api/rooms/${roomCode}/photos/${rating.final_photo_submission_id}`}
-                  alt="Your current best-picture choice"
-                  className="max-h-80 rounded border object-contain"
-                />
+                <figure>
+                  <figcaption className="mb-2 font-semibold">
+                    {photos.find(
+                      (photo) =>
+                        photo.submission_id === rating.final_photo_submission_id
+                    )?.username ?? "Unknown player"}
+                  </figcaption>
+                  <img
+                    src={`/api/rooms/${roomCode}/photos/${rating.final_photo_submission_id}`}
+                    alt="Your current best-picture choice"
+                    className="max-h-80 rounded border object-contain"
+                  />
+                </figure>
               )}
               <p>Your vote is saved. You can restart and change it until {fmt(rating.deadline_at)}.</p>
               <button type="button" onClick={restartPhotoVote} disabled={busy} className="self-start rounded border px-4 py-2 disabled:opacity-50">
@@ -329,12 +344,28 @@ export default function ImposterCycle({ roomId, roomCode, roomStatus }: Props) {
                 {[
                   rating.champion_submission_id,
                   rating.challenger_submission_id,
-                ].filter((id): id is string => Boolean(id)).map((id) => (
-                  <button key={id} type="button" disabled={busy} onClick={() => ratePhoto(id)} className="rounded border p-2 disabled:opacity-50">
-                    <img src={`/api/rooms/${roomCode}/photos/${id}`} alt="Anonymous photo comparison" className="max-h-72 w-full object-contain" />
-                    <span>Choose this picture</span>
-                  </button>
-                ))}
+                ].filter((id): id is string => Boolean(id)).map((id) => {
+                  const photo = photos.find((item) => item.submission_id === id);
+                  const username = photo?.username ?? "Unknown player";
+
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      disabled={busy}
+                      onClick={() => ratePhoto(id)}
+                      className="rounded border p-2 disabled:opacity-50"
+                    >
+                      <span className="mb-2 block font-semibold">{username}</span>
+                      <img
+                        src={`/api/rooms/${roomCode}/photos/${id}`}
+                        alt={`Photo by ${username}`}
+                        className="max-h-72 w-full object-contain"
+                      />
+                      <span>Choose this picture</span>
+                    </button>
+                  );
+                })}
               </div>
             </>
           )}
