@@ -36,12 +36,7 @@ export async function GET(
   }
 
   const admin = createAdminClient();
-  const { data: room } = await admin
-    .from("rooms")
-    .select("id, status")
-    .eq("code", code)
-    .maybeSingle();
-  if (!room) return proxyNotFound("room-not-found");
+  const { data: room, error: roomLookupError } = await admin .from("rooms") .select("id, status") .eq("code", code) .maybeSingle(); if (roomLookupError) { console.error("[photo-proxy] room lookup failed", { code: roomLookupError.code, message: roomLookupError.message, }); return proxyNotFound("room-lookup-error"); } if (!room) return proxyNotFound("room-not-found");
 
   const { data: member } = await admin
     .from("room_members")
