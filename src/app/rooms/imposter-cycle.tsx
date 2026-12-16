@@ -98,6 +98,8 @@ export default function ImposterCycle({ roomId, roomCode, roomStatus }: Props) {
     }
 
     const next = stateData as GameState;
+    const canRateBestPhoto = 
+      next.best_photo_unlocked === true || next.is_imposter === true;
     setGame(next);
     setError("");
 
@@ -128,7 +130,7 @@ export default function ImposterCycle({ roomId, roomCode, roomStatus }: Props) {
         setOptions(optionsData?.players ?? []);
       }
 
-      if (next.best_photo_unlocked) {
+      if (canRateBestPhoto) {
         const { data: ratingData, error: ratingError } = await supabase.rpc(
           "get_my_photo_rating",
           { p_code: roomCode }
@@ -310,7 +312,9 @@ export default function ImposterCycle({ roomId, roomCode, roomStatus }: Props) {
         </section>
       )}
 
-      {game.phase === "voting" && game.best_photo_unlocked && rating && (
+      {game.phase === "voting" &&
+        (game.best_photo_unlocked === true || game.is_imposter === true) &&
+        rating && (
         <section className="flex flex-col gap-4 rounded border p-4">
           <h2 className="text-lg font-semibold">Best-picture vote</h2>
           {!rating.eligible && <p>No other submitted photos were available for you to compare. No missed-vote penalty applies when you are ineligible.</p>}
