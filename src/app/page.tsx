@@ -29,7 +29,7 @@ export default function HomePage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-6 p-6">
       <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-bold">Picture Guessr</h1>
+        <h1 className="text-3xl font-bold">PhotoGuessr</h1>
         <div className="flex gap-3">
           <Link
             href="/rooms/new"
